@@ -13,7 +13,7 @@ import (
 func TestDecodePayload(t *testing.T) {
 	Convey("server.DecodePayload", t, func() {
 		tests := []string{
-			`{"jobID":"EBA7E2CD7946AC8D6EB41A3550785F2C","config":{"-outfmt":{"type":0,"fields":null},"-archive":"EBA7E2CD7946AC8D6EB41A3550785F2C"}}`,
+			`{"jobId":"EBA7E2CD7946AC8D6EB41A3550785F2C","config":{"-outfmt":{"type":0,"fields":null},"-archive":"EBA7E2CD7946AC8D6EB41A3550785F2C"}}`,
 		}
 
 		for i := range tests {

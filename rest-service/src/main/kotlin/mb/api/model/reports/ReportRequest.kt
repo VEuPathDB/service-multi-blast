@@ -1,5 +1,4 @@
 @file:Suppress("NOTHING_TO_INLINE")
-
 package mb.api.model.reports
 
 import com.fasterxml.jackson.annotation.*
@@ -54,7 +53,7 @@ data class ReportRequest(
 
   fun toInternal(): BlastFormatter {
     val out = BlastFormatter()
-    out.outFormat = OutFormat(FormatType.values()[type!!.ordinal], delim, fields?.toMutableList() ?: mutableListOf())
+    out.outFormat = OutFormat(FormatType.entries[type!!.ordinal], delim, fields?.toMutableList() ?: mutableListOf())
     out.showGIs = showGIs
     out.numDescriptions = numDescriptions?.let(::NumDescriptions)
     out.numAlignments = numAlignments?.let(::NumAlignments)
@@ -90,9 +89,9 @@ data class ReportRequest(
 inline fun BlastFormatter.toExternal(jobID: HashID): ReportRequest {
   val out = ReportRequest(jobID)
   if (outFormat != null) {
-    out.type = IOBlastFormat.values()[outFormat!!.type!!.ordinal]
+    out.type = IOBlastFormat.entries[outFormat!!.type!!.ordinal]
     out.delim = outFormat!!.delimiter
-    if (outFormat!!.fields.size > 0)
+    if (outFormat!!.fields.isNotEmpty())
       out.fields = outFormat!!.fields.toMutableList()
   }
   out.showGIs = showGIs

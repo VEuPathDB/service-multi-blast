@@ -7,7 +7,7 @@ import (
 )
 
 type Request struct {
-	JobID  string          `json:"jobID"`
+	JobID  string          `json:"jobId"`
 	Tool   blast.Tool      `json:"tool"`
 	Config json.RawMessage `json:"config"`
 }

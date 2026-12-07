@@ -2,6 +2,6 @@ package api
 
 const (
 	KeyConfig   = "config"
-	KeyJobID    = "jobID"
+	KeyJobID    = "jobId"
 	KeyReportID = "reportID"
 )
